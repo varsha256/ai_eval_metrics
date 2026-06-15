@@ -19,27 +19,21 @@ data = {
 
 dataset = Dataset.from_dict(data)
 
-bleu = evaluate.load("bleu")
+bertscore = evaluate.load("bertscore")
 
-predictions = dataset["response"]
-references = [[ref] for ref in dataset["reference"]]
-
-bleu_result = bleu.compute(
-    predictions=predictions,
-    references=references
+results = bertscore.compute(
+    predictions=dataset["response"],
+    references=dataset["reference"],
+    lang="en",
+    model_type="roberta-large"
 )
 
-print("\n=== BLEU Evaluation Result ===")
-print(bleu_result)
+print("\n=== BERTScore Results ===")
+print("Precision:", results["precision"])
+print("Recall:", results["recall"])
+print("F1:", results["f1"])
 
-df = pd.DataFrame(data)
-df["bleu_score"] = [
-    bleu.compute(
-        predictions=[pred],
-        references=[[ref]]
-    )["bleu"]
-    for pred, ref in zip(df["response"], df["reference"])
-]
-
-print("\nDetailed BLEU Breakdown:")
-print(df)
+print("\n=== Average Scores ===")
+print("Average Precision:", sum(results["precision"]) / len(results["precision"]))
+print("Average Recall:", sum(results["recall"]) / len(results["recall"]))
+print("Average F1:", sum(results["f1"]) / len(results["f1"]))
