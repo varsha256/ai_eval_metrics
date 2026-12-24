@@ -9,7 +9,7 @@ from deepeval.metrics import (
     HallucinationMetric,
 )
 
-DATASET_PATH = "datasets/multi_agent_rag_eval_traces_with_expected_output.jsonl"
+# DATASET_PATH = "datasets/multi_agent_rag_eval_traces_with_expected_output.jsonl"
 
 metrics = [
     # AnswerRelevancyMetric(threshold=0.7),
